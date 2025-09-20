@@ -1,0 +1,15 @@
+[Unit]
+Description=Start V2Ray VPN after network is available
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=arman
+WorkingDirectory=/home/arman/Desktop/Projects/Systems/vpnautostart
+ExecStart=/home/arman/Desktop/Projects/Systems/vpnautostart/vpnauto.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
